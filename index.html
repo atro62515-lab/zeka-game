@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHAFQ ELITE ULTIMATE PRO 2026</title>
+<style>
+body{margin:0;font-family:Arial;color:white;overflow-x:hidden;background:linear-gradient(-45deg,#ff00ff,#00ffff,#ffdd00,#00ff88);background-size:400% 400%;animation:gradientBG 15s ease infinite;}
+@keyframes gradientBG{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+header{background:#111;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #00ff88;position:sticky;top:0;z-index:100;}
+.logo{font-size:24px;color:#00ff88;font-weight:bold;text-shadow:0 0 10px #00ff88;animation:neonGlow 1.5s ease-in-out infinite alternate;}
+#adminBtn{background:#00ff88;border:none;padding:8px 15px;border-radius:8px;cursor:pointer;}
+#adminBtn:hover{background:#00cc66;}
+@keyframes neonGlow{0%{text-shadow:0 0 5px #00ff88,0 0 10px #00ff88;}100%{text-shadow:0 0 20px #ff00ff,0 0 40px #00ffff;}}
+.welcome{text-align:center;padding:15px;font-size:20px;color:#00ff88;text-shadow:0 0 8px #00ff88;}
+.tools{padding:15px;text-align:center;}
+.tools input,.tools select{padding:8px;margin:5px;border-radius:6px;border:none;background:#222;color:white;transition:0.3s;}
+.tools input:focus,.tools select:focus{outline:none;box-shadow:0 0 10px #00ff88;}
+#accounts{padding:15px;min-height:70vh;display:flex;flex-wrap:wrap;justify-content:center;gap:15px;}
+.card{background:#1a1a1a;width:200px;border-radius:15px;overflow:hidden;transition:0.4s;position:relative;cursor:pointer;border:3px solid;border-image-slice:1;border-width:3;border-image-source: linear-gradient(45deg,#ff00ff,#00ffff,#ffdd00,#00ff88);animation:borderAnim 3s linear infinite;}
+@keyframes borderAnim{0%{border-image-source: linear-gradient(45deg,#ff00ff,#00ffff,#ffdd00,#00ff88);}25%{border-image-source: linear-gradient(45deg,#00ffff,#ffdd00,#00ff88,#ff00ff);}50%{border-image-source: linear-gradient(45deg,#ffdd00,#00ff88,#ff00ff,#00ffff);}75%{border-image-source: linear-gradient(45deg,#00ff88,#ff00ff,#00ffff,#ffdd00);}100%{border-image-source: linear-gradient(45deg,#ff00ff,#00ffff,#ffdd00,#00ff88);}}
+.card:hover{transform:scale(1.07);box-shadow:0 0 40px #ff00ff,0 0 40px #00ffff;}
+.card img{width:100%;height:120px;object-fit:cover;transition:0.5s;}
+.card img:hover{transform:scale(1.1);}
+.card-content{padding:8px;font-size:13px;}
+.card h3{margin:3px 0;text-shadow:0 0 5px #00ff88;font-size:14px;}
+.card p{margin:2px 0;line-height:1.2;}
+.card .whatsapp,.card .editBtn,.card .deleteBtn{display:inline-block;margin:3px 3px 0 0;padding:4px 8px;border-radius:6px;border:none;cursor:pointer;font-size:12px;transition:0.3s;}
+.card .whatsapp{background:#25D366;color:white;}
+.card .whatsapp:hover{background:#1ebe5d;}
+.card .editBtn{background:orange;color:white;}
+.card .editBtn:hover{background:#ff9c42;}
+.card .deleteBtn{background:red;color:white;}
+.card .deleteBtn:hover{background:#ff4c4c;}
+#overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);display:none;align-items:center;justify-content:center;z-index:9999;}
+#overlay .expanded-card{background:#1a1a1a;border-radius:15px;width:90%;max-width:500px;padding:20px;text-align:center;box-shadow:0 0 40px #00ff88;position:relative;border:3px solid;border-image-slice:1;border-width:3;border-image-source: linear-gradient(45deg,#ff00ff,#00ffff,#ffdd00,#00ff88);}
+#overlay img{width:100%;height:250px;object-fit:cover;border-radius:10px;margin-bottom:15px;}
+#overlay .closeBtn{position:absolute;top:10px;right:10px;background:red;color:white;padding:5px 10px;border:none;border-radius:6px;cursor:pointer;}
+#loginBox,#adminPanel{display:none;position:fixed;left:50%;transform:translateX(-50%);background:#1a1a1a;padding:20px;border-radius:12px;border:2px solid #00ff88;z-index:1000;box-shadow:0 0 25px #00ff88;}
+#loginBox{top:30%;}
+#adminPanel{top:10%;width:90%;max-height:80vh;overflow:auto;}
+#adminPanel input{display:block;width:100%;margin:8px 0;padding:8px;border-radius:6px;border:none;background:#222;color:white;}
+#langSelect{position:fixed;top:80px;right:20px;padding:6px;border-radius:6px;border:none;background:#00ff88;color:#000;font-weight:bold;cursor:pointer;z-index:999;}
+.whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:15px;border-radius:50px;text-decoration:none;box-shadow:0 0 25px #000;transition:0.3s;}
+.whatsapp-float:hover{background:#1ebe5d;}
+.empty{text-align:center;color:#555;margin-top:50px;font-size:16px;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SHAFQ ELITE ULTIMATE PRO 2026</div>
+<button id="adminBtn">Admin</button>
+</header>
+
+<div class="welcome" id="welcomeText">✨ متجر شفق ELITE Ultimate Pro 2026 | Welcome ✨</div>
+
+<!-- Language Selector -->
+<select id="langSelect">
+<option value="ar">عربي</option>
+<option value="en">English</option>
+</select>
+
+<div class="tools">
+<input type="text" id="search" placeholder="بحث / Search...">
+<select id="sort">
+<option value="">ترتيب / Sort</option>
+<option value="low">السعر الأقل / Low Price</option>
+<option value="high">السعر الأعلى / High Price</option>
+</select>
+</div>
+
+<div id="accounts"></div>
+
+<div id="overlay">
+<div class="expanded-card">
+<button class="closeBtn" onclick="closeOverlay()">X</button>
+<img src="" id="expImage">
+<h3 id="expLevel"></h3>
+<p id="expPrice"></p>
+<p id="expSpecs"></p>
+<p id="expViews"></p>
+<a href="https://wa.me/9647870459682" target="_blank" class="whatsapp">WhatsApp</a>
+</div>
+</div>
+
+<div id="loginBox">
+<h3>Admin Login</h3>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<div id="adminPanel">
+<h3 id="adminTitle">إضافة / تعديل حساب | Add/Edit</h3>
+<input type="text" id="level" placeholder="Level (المستوى)">
+<input type="text" id="price" placeholder="Price (السعر)">
+<input type="text" id="specs" placeholder="Specs (المواصفات)">
+<input type="file" id="imageFile" accept="image/*">
+<button onclick="saveAccount()" id="saveBtn">حفظ | Save</button>
+</div>
+
+<a href="https://wa.me/9647870459682" target="_blank" class="whatsapp-float">WhatsApp</a>
+
+<script>
+const adminUser="GGasdfg1212";
+const adminPass="gdhgdhdgdh0";
+const editSecret="gdhgdhdgdh0";
+let accounts=JSON.parse(localStorage.getItem("accounts"))||[];
+let editId=null;
+
+const texts={
+ar:{welcome:"✨ متجر شفق ELITE Ultimate Pro 2026 ✨",search:"بحث...",sort:"ترتيب",low:"السعر الأقل",high:"السعر الأعلى",adminTitle:"إضافة / تعديل حساب | Add/Edit",saveBtn:"حفظ | Save"},
+en:{welcome:"✨ SHAFQ ELITE Ultimate Pro 2026 ✨",search:"Search...",sort:"Sort",low:"Low Price",high:"High Price",adminTitle:"Add/Edit Account",saveBtn:"Save"}
+};
+
+let currentLang="ar";
+const langSelect=document.getElementById("langSelect");
+
+function updateLanguage(){
+currentLang=langSelect.value;
+welcomeText.innerText=texts[currentLang].welcome;
+document.getElementById("search").placeholder=texts[currentLang].search;
+sort.options[0].text=texts[currentLang].sort;
+sort.options[1].text=texts[currentLang].low;
+sort.options[2].text=texts[currentLang].high;
+adminTitle.innerText=texts[currentLang].adminTitle;
+saveBtn.innerText=texts[currentLang].saveBtn;
+displayAccounts();
+}
+langSelect.onchange=updateLanguage;
+
+document.getElementById("adminBtn").onclick=()=>{loginBox.style.display="block";};
+function login(){let u=username.value,p=password.value;if(u===adminUser&&p===adminPass){loginBox.style.display="none";adminPanel.style.display="block";}else{alert("Wrong Data");}}
+function saveAccount(){
+const file=document.getElementById("imageFile").files[0];
+if(!file){alert("اختر صورة / Choose image"); return;}
+const reader=new FileReader();
+reader.onload=function(e){
+const imgData=e.target.result;
+if(editId){accounts=accounts.map(acc=>{if(acc.id===editId){acc.level=level.value;acc.price=price.value;acc.specs=specs.value;acc.image=imgData;} return acc;}); editId=null;}
+else{accounts.unshift({id:Date.now(),level:level.value,price:price.value,specs:specs.value,image:imgData,views:0});}
+localStorage.setItem("accounts",JSON.stringify(accounts));
+adminPanel.style.display="none"; displayAccounts();
+};
+reader.readAsDataURL(file);
+}
+
+function displayAccounts(){
+let container=document.getElementById("accounts"); container.innerHTML="";
+let filtered=[...accounts]; let searchVal=document.getElementById("search").value.toLowerCase();
+if(searchVal){filtered=filtered.filter(acc=>acc.level.toLowerCase().includes(searchVal)||acc.specs.toLowerCase().includes(searchVal));}
+let sortVal=document.getElementById("sort").value;
+if(sortVal==="low"){filtered.sort((a,b)=>a.price-b.price);}
+if(sortVal==="high"){filtered.sort((a,b)=>b.price-a.price);}
+if(filtered.length===0){container.innerHTML="<div class='empty'>"+(currentLang==="ar"?"لا توجد حسابات حالياً / No accounts available":"No accounts available")+"</div>"; return;}
+filtered.forEach(acc=>{
+let card=document.createElement("div"); card.className="card";
+card.innerHTML=`<img src="${acc.image}"><div class="card-content"><h3>${currentLang==="ar"?"Level: ":"Level: "}${acc.level} | المستوى: ${acc.level}</h3><p>${currentLang==="ar"?"Price: ":"Price: "}${acc.price} | السعر: ${acc.price}</p><p>${currentLang==="ar"?"Specs: ":"Specs: "}${acc.specs} | المواصفات: ${acc.specs}</p><p class="views">Views: ${acc.views} | المشاهدات: ${acc.views}</p><a href="javascript:void(0)" class="whatsapp" onclick="expandCard(${acc.id})">${currentLang==="ar"?"تفاصيل":"Details"}</a><div class="adminBtns"><button class="editBtn" onclick="edit(${acc.id})">Edit | تعديل</button><button class="deleteBtn" onclick="del(${acc.id})">Delete | حذف</button></div></div>`;
+container.appendChild(card);
+});
+}
+
+function expandCard(id){let acc=accounts.find(a=>a.id===id);acc.views++;localStorage.setItem("accounts",JSON.stringify(accounts));displayAccounts();document.getElementById("expImage").src=acc.image;document.getElementById("expLevel").innerText="Level: "+acc.level+" | المستوى: "+acc.level;document.getElementById("expPrice").innerText="Price: "+acc.price+" | السعر: "+acc.price;document.getElementById("expSpecs").innerText="Specs: "+acc.specs+" | المواصفات: "+acc.specs;document.getElementById("expViews").innerText="Views: "+acc.views+" | المشاهدات: "+acc.views;document.getElementById("overlay").style.display="flex";}
+function closeOverlay(){document.getElementById("overlay").style.display="none";}
+function del(id){let s=prompt(currentLang==="ar"?"ادخل كلمة السر الخاصة للتعديل / Enter edit password:":"Enter edit password:");if(s!==editSecret){alert(currentLang==="ar"?"كلمة سر خاطئة / Wrong password":"Wrong password");return;}accounts=accounts.filter(a=>a.id!==id);localStorage.setItem("accounts",JSON.stringify(accounts));displayAccounts();}
+function edit(id){let s=prompt(currentLang==="ar"?"ادخل كلمة السر الخاصة للتعديل / Enter edit password:":"Enter edit password:");if(s!==editSecret){alert(currentLang==="ar"?"كلمة سر خاطئة / Wrong password":"Wrong password");return;}let a=accounts.find(ac=>ac.id===id);level.value=a.level;price.value=a.price;specs.value=a.specs;editId=id;adminPanel.style.display="block";}
+search.oninput=displayAccounts; sort.onchange=displayAccounts; displayAccounts();
+</script>
+
+</body>
+</html>
